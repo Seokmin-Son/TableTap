@@ -69,12 +69,41 @@ namespace TableTap.Controllers
             // Simulated payment
             order.PaymentStatus = "Paid";
 
+            // Update current order
             HttpContext.Session.SetString(
                 "CurrentOrder",
                 JsonSerializer.Serialize(order));
 
+            // Save payment method
             HttpContext.Session.SetString(
                 "PaymentMethod", paymentMethod);
+
+            // Get order history
+            var historyData = HttpContext.Session
+                .GetString("OrderHistory");
+
+            var orders = string.IsNullOrEmpty(historyData)
+                ? new List<Order>()
+                : JsonSerializer.Deserialize<List<Order>>(historyData)
+                    ?? new List<Order>();
+
+            // Find the order in history
+            var existingOrder = orders
+                .FirstOrDefault(x => x.Id == order.Id);
+
+            if (existingOrder != null)
+            {
+                existingOrder.PaymentStatus = "Paid";
+            }
+            else
+            {
+                orders.Add(order);
+            }
+
+            // Save updated order history
+            HttpContext.Session.SetString(
+                "OrderHistory",
+                JsonSerializer.Serialize(orders));
 
             return RedirectToAction("Success");
         }

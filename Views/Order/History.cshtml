@@ -1,5 +1,90 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿@model List<TableTap.Models.Order>
+
 @{
+    ViewData["Title"] = "Order History";
 }
+
+<div class="container mt-4">
+
+    <h2>My Order History</h2>
+
+    @if (Model.Count == 0)
+    {
+        <div class="alert alert-info">
+            You have not placed any orders yet.
+        </div>
+    }
+    else
+    {
+        @foreach (var order in Model)
+        {
+            <div class="card p-4 mb-3">
+
+                <h4>Order Details</h4>
+
+                <p><strong>Order ID:</strong> @order.Id</p>
+
+                <p><strong>Table Number:</strong> @order.TableNumber</p>
+
+                <p>
+                    <strong>Order Date:</strong>
+                    @order.OrderDate.ToString("dd MMM yyyy, hh:mm tt")
+                </p>
+
+                <p><strong>Order Status:</strong> @order.Status</p>
+
+                <p>
+                    <strong>Payment Status:</strong>
+
+                    @if (order.PaymentStatus == "Paid")
+                    {
+                        <span class="badge bg-success">Paid</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">Unpaid</span>
+                    }
+                </p>
+
+                <table class="table table-bordered">
+
+                    <thead>
+                        <tr>
+                            <th>Food Item</th>
+                            <th>Quantity</th>
+                            <th>Price</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var item in order.Items)
+                        {
+                            <tr>
+                                <td>@item.Name</td>
+                                <td>@item.Quantity</td>
+                                <td>$@item.Price.ToString("0.00")</td>
+                                <td>$@item.TotalPrice.ToString("0.00")</td>
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+                <h4 class="text-success">
+                    Total: $@order.TotalAmount.ToString("0.00")
+                </h4>
+
+            </div>
+        }
+    }
+
+    <a asp-controller="Menu"
+       asp-action="Index"
+       class="btn btn-primary">
+        Back to Menu
+    </a>
+
+</div>

@@ -12,12 +12,39 @@ namespace TableTap.Controllers
             return RedirectToAction("Index", "Cart");
         }
 
+        // Get previous orders
+        private List<Order> GetOrderHistory()
+        {
+            var historyData = HttpContext.Session
+                .GetString("OrderHistory");
+
+            if (string.IsNullOrEmpty(historyData))
+            {
+                return new List<Order>();
+            }
+
+            return JsonSerializer
+                .Deserialize<List<Order>>(historyData)
+                ?? new List<Order>();
+        }
+
+        // Save order history
+        private void SaveOrderHistory(List<Order> orders)
+        {
+            HttpContext.Session.SetString(
+                "OrderHistory",
+                JsonSerializer.Serialize(orders));
+        }
+
         [HttpPost]
         [ValidateAntiForgeryToken]
         public IActionResult PlaceOrder()
         {
             var tableId = HttpContext.Session.GetInt32("TableId");
-            var tableNumber = HttpContext.Session.GetInt32("TableNumber");
+
+            var tableNumber = HttpContext.Session
+                .GetInt32("TableNumber");
+
             var cartData = HttpContext.Session.GetString("Cart");
 
             if (!tableId.HasValue || !tableNumber.HasValue)
@@ -39,7 +66,8 @@ namespace TableTap.Controllers
                 return RedirectToAction("Index", "Cart");
             }
 
-            var cart = JsonSerializer.Deserialize<List<CartItem>>(cartData);
+            var cart = JsonSerializer
+                .Deserialize<List<CartItem>>(cartData);
 
             if (cart == null || cart.Count == 0)
             {
@@ -58,10 +86,19 @@ namespace TableTap.Controllers
                 PaymentStatus = "Unpaid"
             };
 
+            // Save current order
             HttpContext.Session.SetString(
                 "CurrentOrder",
                 JsonSerializer.Serialize(order));
 
+            // Add new order to history
+            var orders = GetOrderHistory();
+
+            orders.Add(order);
+
+            SaveOrderHistory(orders);
+
+            // Clear shopping cart
             HttpContext.Session.Remove("Cart");
 
             return RedirectToAction("Confirmation");
@@ -86,6 +123,16 @@ namespace TableTap.Controllers
             }
 
             return View(order);
+        }
+
+        // Display customer order history
+        public IActionResult History()
+        {
+            var orders = GetOrderHistory()
+                .OrderByDescending(x => x.OrderDate)
+                .ToList();
+
+            return View(orders);
         }
     }
 }
