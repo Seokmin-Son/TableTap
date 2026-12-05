@@ -1,5 +1,90 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿@model TableTap.Models.Order
+
 @{
+    ViewData["Title"] = "Payment";
 }
+
+<div class="container mt-4">
+
+    <h2>TableTap Payment</h2>
+
+    <div class="card p-4">
+
+        <h4>Payment Details</h4>
+
+        <p><strong>Order ID:</strong> @Model.Id</p>
+
+        <p><strong>Table Number:</strong> @Model.TableNumber</p>
+
+        <h3 class="text-success">
+            Total Amount: $@Model.TotalAmount.ToString("0.00")
+        </h3>
+
+        <hr />
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger">
+                @TempData["Error"]
+            </div>
+        }
+
+        <form asp-controller="Payment"
+              asp-action="Pay"
+              method="post">
+
+            <h5>Select Payment Method</h5>
+
+            <div class="form-check mb-3">
+
+                <input class="form-check-input"
+                       type="radio"
+                       name="paymentMethod"
+                       value="Credit Card"
+                       id="creditCard"
+                       required />
+
+                <label class="form-check-label"
+                       for="creditCard">
+                    Credit Card
+                </label>
+
+            </div>
+
+            <div class="form-check mb-3">
+
+                <input class="form-check-input"
+                       type="radio"
+                       name="paymentMethod"
+                       value="Debit Card"
+                       id="debitCard"
+                       required />
+
+                <label class="form-check-label"
+                       for="debitCard">
+                    Debit Card
+                </label>
+
+            </div>
+
+            <p class="text-muted">
+                This is a simulated payment.
+                No real money will be charged.
+            </p>
+
+            <button type="submit"
+                    class="btn btn-success">
+                Pay $@Model.TotalAmount.ToString("0.00")
+            </button>
+
+            <a asp-controller="Order"
+               asp-action="Confirmation"
+               class="btn btn-secondary">
+                Back to Order
+            </a>
+
+        </form>
+
+    </div>
+
+</div>

@@ -1,0 +1,65 @@
+@model TableTap.Models.Order
+
+@{
+    ViewData["Title"] = "Payment Successful";
+}
+
+<div class="container mt-4">
+
+    <div class="alert alert-success text-center">
+
+        <h2>Payment Successful!</h2>
+
+        <p>Thank you for choosing TableTap.</p>
+
+    </div>
+
+    <div class="card p-4">
+
+        <h3>Payment Receipt</h3>
+
+        <hr />
+
+        <p>
+            <strong>Order ID:</strong> @Model.Id
+        </p>
+
+        <p>
+            <strong>Table Number:</strong> @Model.TableNumber
+        </p>
+
+        <p>
+            <strong>Payment Method:</strong> @ViewBag.PaymentMethod
+        </p>
+
+        <p>
+            <strong>Payment Status:</strong>
+            <span class="text-success">
+                @Model.PaymentStatus
+            </span>
+        </p>
+
+        <p>
+            <strong>Order Status:</strong> @Model.Status
+        </p>
+
+        <h3 class="text-success">
+            Amount Paid: $@Model.TotalAmount.ToString("0.00")
+        </h3>
+
+        <hr />
+
+        <p class="text-muted">
+            This is a simulated payment receipt.
+            No real money was charged.
+        </p>
+
+        <a asp-controller="Menu"
+           asp-action="Index"
+           class="btn btn-primary">
+            Back to Menu
+        </a>
+
+    </div>
+
+</div>
