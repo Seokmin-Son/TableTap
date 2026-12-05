@@ -1,5 +1,71 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿@model List<TableTap.Models.MenuItem>
+
 @{
+    ViewData["Title"] = "Customer Menu";
 }
+
+<div class="container mt-4">
+
+    <h1 class="text-center">TableTap Menu</h1>
+
+    <p class="text-center text-muted">
+        Choose your favourite food and drinks.
+    </p>
+
+    <div class="text-end mb-3">
+        <a asp-controller="Cart"
+           asp-action="Index"
+           class="btn btn-success">
+            View Cart
+        </a>
+    </div>
+
+    <div class="row mt-4">
+
+        @foreach (var item in Model)
+        {
+            <div class="col-md-6 col-lg-3 mb-4">
+
+                <div class="card h-100 shadow-sm">
+
+                    <div class="card-body">
+
+                        <h4 class="card-title">
+                            @item.Name
+                        </h4>
+
+                        <p class="text-muted">
+                            @item.Category
+                        </p>
+
+                        <p>@item.Description</p>
+
+                        <h5 class="text-success">
+                            $@item.Price.ToString("0.00")
+                        </h5>
+
+                        <form asp-controller="Cart"
+                              asp-action="Add"
+                              method="post">
+
+                            <input type="hidden"
+                                   name="id"
+                                   value="@item.Id" />
+
+                            <button type="submit"
+                                    class="btn btn-primary w-100">
+                                Add to Cart
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+</div>

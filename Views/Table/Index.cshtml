@@ -1,5 +1,77 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿@model List<TableTap.Models.DiningTable>
+
 @{
+    ViewData["Title"] = "Select Table";
 }
+
+<div class="container mt-4">
+
+    <h1 class="text-center">Select Your Table</h1>
+
+    <p class="text-center text-muted">
+        Choose your table before placing your order.
+    </p>
+
+    <div class="row mt-4">
+
+        @foreach (var table in Model)
+        {
+            <div class="col-md-4 mb-4">
+
+                <div class="card h-100 shadow-sm">
+
+                    <div class="card-body text-center">
+
+                        <h3>Table @table.TableNumber</h3>
+
+                        <p>Capacity: @table.Capacity people</p>
+
+                        @if (table.IsAvailable)
+                        {
+                            <p class="text-success">
+                                Available
+                            </p>
+
+                            <form asp-controller="Table"
+                                  asp-action="Select"
+                                  method="post">
+
+                                <input type="hidden"
+                                       name="id"
+                                       value="@table.Id" />
+
+                                <button type="submit"
+                                        class="btn btn-success w-100">
+                                    Select Table
+                                </button>
+
+                            </form>
+                        }
+                        else
+                        {
+                            <p class="text-danger">
+                                Occupied
+                            </p>
+
+                            <button class="btn btn-secondary w-100"
+                                    disabled>
+                                Unavailable
+                            </button>
+                        }
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+    <a asp-controller="Menu"
+       asp-action="Index"
+       class="btn btn-primary">
+        Back to Menu
+    </a>
+
+</div>
