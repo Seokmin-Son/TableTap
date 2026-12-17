@@ -16,19 +16,6 @@ namespace TableTap.Controllers
             return View();
         }
 
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public IActionResult Login(LoginViewModel model)
-        {
-            if (!ModelState.IsValid)
-            {
-                return View(model);
-            }
-
-            ModelState.AddModelError("", "Account verification is not connected yet.");
-            return View(model);
-        }
-
         [HttpGet]
         public IActionResult SignUp()
         {
