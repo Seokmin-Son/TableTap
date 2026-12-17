@@ -18,7 +18,7 @@ loginForm.addEventListener("submit", async function (event) {
 
     try {
         await signInWithEmailAndPassword(auth, email, password);
-        window.location.href = "/Admin/Index";
+        loginForm.submit();
     } catch (error) {
         messageDiv.textContent = error.message;
         submitButton.disabled = false;

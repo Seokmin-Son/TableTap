@@ -6,6 +6,14 @@ namespace TableTap.Controllers
     {
         public IActionResult Index()
         {
+            string? adminEmail =
+                HttpContext.Session.GetString("AdminEmail");
+
+            if (string.IsNullOrEmpty(adminEmail))
+            {
+                return RedirectToAction("Login", "Account");
+            }
+
             return View();
         }
     }

@@ -16,6 +16,27 @@ namespace TableTap.Controllers
             return View();
         }
 
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult Login(LoginViewModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+
+            HttpContext.Session.SetString("AdminEmail", model.Email);
+
+            return RedirectToAction("Index", "Admin");
+        }
+
+        public IActionResult Logout()
+        {
+            HttpContext.Session.Clear();
+
+            return RedirectToAction("Login");
+        }
+
         [HttpGet]
         public IActionResult SignUp()
         {
