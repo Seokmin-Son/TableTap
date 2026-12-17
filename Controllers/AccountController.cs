@@ -43,5 +43,11 @@ namespace TableTap.Controllers
             return View();
         }
 
+        [HttpGet]
+        public IActionResult ForgotPassword()
+        {
+            return View();
+        }
+
     }
 }
