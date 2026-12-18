@@ -1,0 +1,28 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - TableTap Admin</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+</head>
+<body>
+    <header class="d-flex justify-content-between align-items-center border-bottom px-3 py-2">
+        <a asp-controller="Admin" asp-action="Index"
+           class="fw-bold text-dark text-decoration-none">TableTap Admin</a>
+
+        <div class="d-flex align-items-center gap-3">
+            <span id="userEmail" class="small"></span>
+
+            <button id="logoutButton" class="btn btn-outline-dark btn-sm">Log Out</button>
+        </div>
+    </header>
+
+    <main class="container py-4">
+        @RenderBody()
+    </main>
+
+    <script type="module" src="~/js/Admin.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

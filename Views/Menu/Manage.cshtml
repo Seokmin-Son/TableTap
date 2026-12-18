@@ -1,5 +1,40 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
-@{
+﻿@{
+    ViewData["Title"] = "Menu Management";
+    Layout = "_AdminLayout";
+}
+<h2>Menu Management</h2>
+<div id="message" class="alert alert-success d-none"></div>
+<div id="error" class="alert alert-danger d-none"></div>
+<p><a asp-action="Create" class="btn btn-primary">Add Menu Item</a></p>
+<table class="table align-middle">
+    <thead>
+        <tr>
+            <th>Image</th>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Description</th>
+            <th>Price</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody id="menu-body"></tbody>
+</table>
+
+<template id="menu-row-template">
+    <tr>
+        <td><img data-field="image" style="height:60px" class="d-none" /></td>
+        <td data-field="name"></td>
+        <td data-field="category"></td>
+        <td data-field="description"></td>
+        <td>$<span data-field="price"></span></td>
+        <td>
+            <a data-field="edit" data-url="@Url.Action("Edit", new { id = "__ID__" })"
+               class="btn btn-sm btn-outline-secondary">Edit</a>
+            <a data-field="delete" data-url="@Url.Action("Delete", new { id = "__ID__" })"
+               class="btn btn-sm btn-outline-danger">Delete</a>
+        </td>
+    </tr>
+</template>
+@section Scripts {
+    <script type="module" src="~/js/menu-list.js" asp-append-version="true"></script>
 }

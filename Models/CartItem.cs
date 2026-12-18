@@ -2,7 +2,7 @@
 {
     public class CartItem
     {
-        public int MenuItemId { get; set; }
+        public string MenuItemId { get; set; } = "";
 
         public string Name { get; set; } = "";
 

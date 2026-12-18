@@ -1,5 +1,16 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿@model TableTap.Models.MenuItem
 @{
+    ViewData["Title"] = "Delete Menu Item";
+    Layout = "_AdminLayout";
+}
+<h2>Delete Menu Item</h2>
+<div id="error" class="alert alert-danger d-none"></div>
+<p>Are you sure you want to delete <strong id="menu-name"></strong>?</p>
+<img id="current-image" class="d-none mb-3" style="height:100px" />
+<form id="delete-form" data-id="@Model.Id">
+    <button class="btn btn-danger">Delete</button>
+    <a asp-action="Manage" class="btn btn-link">Cancel</a>
+</form>
+@section Scripts {
+    <script type="module" src="~/js/menu-delete.js" asp-append-version="true"></script>
 }

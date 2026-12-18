@@ -34,12 +34,9 @@ namespace TableTap.Controllers
         // Add food item to cart
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Add(int id)
+        public IActionResult Add(string id, string name, decimal price)
         {
-            var menuItem = MenuController.GetMenuItems()
-                .FirstOrDefault(x => x.Id == id && x.IsAvailable);
-
-            if (menuItem == null)
+            if (string.IsNullOrEmpty(id) || string.IsNullOrEmpty(name))
             {
                 return NotFound();
             }
@@ -57,9 +54,9 @@ namespace TableTap.Controllers
             {
                 cart.Add(new CartItem
                 {
-                    MenuItemId = menuItem.Id,
-                    Name = menuItem.Name,
-                    Price = menuItem.Price,
+                    MenuItemId = id,
+                    Name = name,
+                    Price = price,
                     Quantity = 1
                 });
             }
@@ -72,7 +69,7 @@ namespace TableTap.Controllers
         // Remove food item
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Remove(int id)
+        public IActionResult Remove(string id)
         {
             var cart = GetCart();
 

@@ -1,6 +1,4 @@
-﻿@model List<TableTap.Models.MenuItem>
-
-@{
+﻿@{
     ViewData["Title"] = "Customer Menu";
 }
 
@@ -28,52 +26,53 @@
 
     </div>
 
-    <div class="row mt-4">
+    <div id="error" class="alert alert-danger d-none"></div>
 
-        @foreach (var item in Model)
-        {
-            <div class="col-md-6 col-lg-3 mb-4">
-
-                <div class="card h-100 shadow-sm">
-
-                    <div class="card-body">
-
-                        <h4 class="card-title">
-                            @item.Name
-                        </h4>
-
-                        <p class="text-muted">
-                            @item.Category
-                        </p>
-
-                        <p>@item.Description</p>
-
-                        <h5 class="text-success">
-                            $@item.Price.ToString("0.00")
-                        </h5>
-
-                        <form asp-controller="Cart"
-                              asp-action="Add"
-                              method="post">
-
-                            <input type="hidden"
-                                   name="id"
-                                   value="@item.Id" />
-
-                            <button type="submit"
-                                    class="btn btn-primary w-100">
-                                Add to Cart
-                            </button>
-
-                        </form>
-
-                    </div>
-
-                </div>
-
-            </div>
-        }
-
-    </div>
+    <div id="menu-cards" class="row mt-4"></div>
 
 </div>
+
+<template id="menu-card-template">
+    <div class="col-md-6 col-lg-3 mb-4">
+
+        <div class="card h-100 shadow-sm">
+
+            <img data-field="image" class="card-img-top d-none" style="height:160px; object-fit:cover" />
+
+            <div class="card-body">
+
+                <h4 class="card-title" data-field="name"></h4>
+
+                <p class="text-muted" data-field="category"></p>
+
+                <p data-field="description"></p>
+
+                <h5 class="text-success">
+                    $<span data-field="price"></span>
+                </h5>
+
+                <form asp-controller="Cart"
+                      asp-action="Add"
+                      method="post">
+
+                    <input type="hidden" name="id" data-field="id" />
+                    <input type="hidden" name="name" data-field="name-input" />
+                    <input type="hidden" name="price" data-field="price-input" />
+
+                    <button type="submit"
+                            class="btn btn-primary w-100">
+                        Add to Cart
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+</template>
+
+@section Scripts {
+    <script type="module" src="~/js/customer-menu.js" asp-append-version="true"></script>
+}
