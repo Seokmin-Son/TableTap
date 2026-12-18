@@ -39,3 +39,24 @@ export async function run(action, message) {
         showError(e.message);
     }
 }
+
+// Sends English text to TranslationController (Google Cloud Translation API).
+// Returns the French text, or null if the translation failed.
+export async function translateTexts(texts) {
+    try {
+        const res = await fetch("/Translation/Translate", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ texts: texts })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+            console.error(data.error);
+            return null;
+        }
+        return data.texts;
+    } catch (e) {
+        console.error(e);
+        return null;
+    }
+}

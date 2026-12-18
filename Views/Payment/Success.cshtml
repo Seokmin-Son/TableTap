@@ -11,53 +11,53 @@
 
     <div class="alert alert-success text-center">
 
-        <h2>Payment Successful!</h2>
+        <h2 data-translate>Payment Successful!</h2>
 
-        <p>Thank you for choosing TableTap.</p>
+        <p data-translate>Thank you for choosing TableTap.</p>
 
     </div>
 
     <div class="card p-4">
 
-        <h3>Payment Receipt</h3>
+        <h3 data-translate>Payment Receipt</h3>
 
         <hr />
 
         <p>
-            <strong>Order ID:</strong> @Model.Id
+            <strong data-translate>Order ID:</strong> @Model.Id
         </p>
 
         <p>
-            <strong>Table Number:</strong> @Model.TableNumber
+            <strong data-translate>Table Number:</strong> @Model.TableNumber
         </p>
 
         <p>
-            <strong>Payment Method:</strong> @ViewBag.PaymentMethod
+            <strong data-translate>Payment Method:</strong> <span data-translate>@ViewBag.PaymentMethod</span>
         </p>
 
         <p>
-            <strong>Payment Status:</strong>
-            <span class="text-success">
+            <strong data-translate>Payment Status:</strong>
+            <span data-translate class="text-success">
                 @Model.PaymentStatus
             </span>
         </p>
 
         <p>
-            <strong>Order Status:</strong> @Model.Status
+            <strong data-translate>Order Status:</strong> <span data-translate>@Model.Status</span>
         </p>
 
         <h3 class="text-success">
-            Amount Paid: $@Model.TotalAmount.ToString("0.00")
+            <span data-translate>Amount Paid:</span> $@Model.TotalAmount.ToString("0.00")
         </h3>
 
         <hr />
 
-        <p class="text-muted">
+        <p data-translate class="text-muted">
             This is a simulated payment receipt.
             No real money was charged.
         </p>
 
-        <a asp-controller="Menu"
+        <a data-translate asp-controller="Menu"
            asp-action="Index"
            class="btn btn-primary">
             Back to Menu

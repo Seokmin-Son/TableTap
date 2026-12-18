@@ -6,7 +6,7 @@
 
 <div class="container mt-4">
 
-    <h2>My Order History</h2>
+    <h2 data-translate>My Order History</h2>
 
     @if (Model.Count == 0)
     {
@@ -20,29 +20,29 @@
         {
             <div class="card p-4 mb-3">
 
-                <h4>Order Details</h4>
+                <h4 data-translate>Order Details</h4>
 
-                <p><strong>Order ID:</strong> @order.Id</p>
+                <p><strong data-translate>Order ID:</strong> @order.Id</p>
 
-                <p><strong>Table Number:</strong> @order.TableNumber</p>
+                <p><strong data-translate>Table Number:</strong> @order.TableNumber</p>
 
                 <p>
-                    <strong>Order Date:</strong>
+                    <strong data-translate>Order Date:</strong>
                     @order.OrderDate.ToString("dd MMM yyyy, hh:mm tt")
                 </p>
 
-                <p><strong>Order Status:</strong> @order.Status</p>
+                <p><strong data-translate>Order Status:</strong> <span data-translate>@order.Status</span></p>
 
                 <p>
-                    <strong>Payment Status:</strong>
+                    <strong data-translate>Payment Status:</strong>
 
                     @if (order.PaymentStatus == "Paid")
                     {
-                        <span class="badge bg-success">Paid</span>
+                        <span data-translate class="badge bg-success">Paid</span>
                     }
                     else
                     {
-                        <span class="badge bg-danger">Unpaid</span>
+                        <span data-translate class="badge bg-danger">Unpaid</span>
                     }
                 </p>
 
@@ -50,10 +50,10 @@
 
                     <thead>
                         <tr>
-                            <th>Food Item</th>
-                            <th>Quantity</th>
-                            <th>Price</th>
-                            <th>Total</th>
+                            <th data-translate>Food Item</th>
+                            <th data-translate>Quantity</th>
+                            <th data-translate>Price</th>
+                            <th data-translate>Total</th>
                         </tr>
                     </thead>
 
@@ -62,7 +62,7 @@
                         @foreach (var item in order.Items)
                         {
                             <tr>
-                                <td>@item.Name</td>
+                                <td data-translate>@item.Name</td>
                                 <td>@item.Quantity</td>
                                 <td>$@item.Price.ToString("0.00")</td>
                                 <td>$@item.TotalPrice.ToString("0.00")</td>
@@ -74,14 +74,14 @@
                 </table>
 
                 <h4 class="text-success">
-                    Total: $@order.TotalAmount.ToString("0.00")
+                    <span data-translate>Total:</span> $@order.TotalAmount.ToString("0.00")
                 </h4>
 
             </div>
         }
     }
 
-    <a asp-controller="Menu"
+    <a data-translate asp-controller="Menu"
        asp-action="Index"
        class="btn btn-primary">
         Back to Menu

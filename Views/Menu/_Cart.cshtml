@@ -8,26 +8,26 @@
 
 <div class="container mt-4">
 
-    <h2>Shopping Cart</h2>
+    <h2 data-translate>Shopping Cart</h2>
 
     <div class="alert alert-info">
 
         @if (tableNumber.HasValue)
         {
-            <h5>Table: @tableNumber.Value</h5>
+            <h5><span data-translate>Table:</span> @tableNumber.Value</h5>
         }
         else
         {
-            <h5>No table assigned</h5>
+            <h5 data-translate>No table assigned</h5>
 
-            <p>Please ask staff to set up this table.</p>
+            <p data-translate>Please ask staff to set up this table.</p>
         }
 
     </div>
 
     @if (Model.Count == 0)
     {
-        <p>Your cart is empty.</p>
+        <p data-translate>Your cart is empty.</p>
     }
     else
     {
@@ -35,11 +35,11 @@
 
             <thead>
                 <tr>
-                    <th>Food Item</th>
-                    <th>Price</th>
-                    <th>Quantity</th>
-                    <th>Total</th>
-                    <th>Action</th>
+                    <th data-translate>Food Item</th>
+                    <th data-translate>Price</th>
+                    <th data-translate>Quantity</th>
+                    <th data-translate>Total</th>
+                    <th data-translate>Action</th>
                 </tr>
             </thead>
 
@@ -47,7 +47,7 @@
                 @foreach (var item in Model)
                 {
                     <tr>
-                        <td>@item.Name</td>
+                        <td data-translate>@item.Name</td>
                         <td>$@item.Price.ToString("0.00")</td>
                         <td>@item.Quantity</td>
                         <td>$@item.TotalPrice.ToString("0.00")</td>
@@ -61,7 +61,7 @@
                                        name="id"
                                        value="@item.MenuItemId" />
 
-                                <button class="btn btn-danger">
+                                <button data-translate class="btn btn-danger">
                                     Remove
                                 </button>
 
@@ -74,7 +74,7 @@
         </table>
 
         <h4 class="text-success">
-            Total: $@Model.Sum(x => x.TotalPrice).ToString("0.00")
+            <span data-translate>Total:</span> $@Model.Sum(x => x.TotalPrice).ToString("0.00")
         </h4>
 
         <form asp-controller="Cart"
@@ -82,7 +82,7 @@
               method="post"
               class="mb-3">
 
-            <button class="btn btn-danger">
+            <button data-translate class="btn btn-danger">
                 Clear Cart
             </button>
 
@@ -94,7 +94,7 @@
                   asp-action="PlaceOrder"
                   method="post">
 
-                <button type="submit"
+                <button data-translate type="submit"
                         class="btn btn-success">
                     Place Order
                 </button>
@@ -103,17 +103,17 @@
         }
         else
         {
-            <button class="btn btn-secondary" disabled>
+            <button data-translate class="btn btn-secondary" disabled>
                 Place Order
             </button>
 
-            <p class="text-danger mt-2">
+            <p data-translate class="text-danger mt-2">
                 Please ask staff to set up this table.
             </p>
         }
     }
 
-    <a asp-controller="Menu"
+    <a data-translate asp-controller="Menu"
        asp-action="Index"
        class="btn btn-primary mt-3">
         Continue Shopping

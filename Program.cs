@@ -3,6 +3,9 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
+// Add HttpClient for the translation API.
+builder.Services.AddHttpClient();
+
 // Add session services.
 builder.Services.AddDistributedMemoryCache();
 

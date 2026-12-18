@@ -6,18 +6,18 @@
 
 <div class="container mt-4">
 
-    <h2>TableTap Payment</h2>
+    <h2 data-translate>TableTap Payment</h2>
 
     <div class="card p-4">
 
-        <h4>Payment Details</h4>
+        <h4 data-translate>Payment Details</h4>
 
-        <p><strong>Order ID:</strong> @Model.Id</p>
+        <p><strong data-translate>Order ID:</strong> @Model.Id</p>
 
-        <p><strong>Table Number:</strong> @Model.TableNumber</p>
+        <p><strong data-translate>Table Number:</strong> @Model.TableNumber</p>
 
         <h3 class="text-success">
-            Total Amount: $@Model.TotalAmount.ToString("0.00")
+            <span data-translate>Total Amount:</span> $@Model.TotalAmount.ToString("0.00")
         </h3>
 
         <hr />
@@ -33,7 +33,7 @@
               asp-action="Pay"
               method="post">
 
-            <h5>Select Payment Method</h5>
+            <h5 data-translate>Select Payment Method</h5>
 
             <div class="form-check mb-3">
 
@@ -44,7 +44,7 @@
                        id="creditCard"
                        required />
 
-                <label class="form-check-label"
+                <label data-translate class="form-check-label"
                        for="creditCard">
                     Credit Card
                 </label>
@@ -60,24 +60,24 @@
                        id="debitCard"
                        required />
 
-                <label class="form-check-label"
+                <label data-translate class="form-check-label"
                        for="debitCard">
                     Debit Card
                 </label>
 
             </div>
 
-            <p class="text-muted">
+            <p data-translate class="text-muted">
                 This is a simulated payment.
                 No real money will be charged.
             </p>
 
             <button type="submit"
                     class="btn btn-success">
-                Pay $@Model.TotalAmount.ToString("0.00")
+                <span data-translate>Pay</span> $@Model.TotalAmount.ToString("0.00")
             </button>
 
-            <a asp-controller="Order"
+            <a data-translate asp-controller="Order"
                asp-action="Confirmation"
                class="btn btn-secondary">
                 Back to Order
