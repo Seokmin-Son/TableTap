@@ -4,6 +4,9 @@
     ViewData["Title"] = "Order Confirmation";
 }
 
+<div id="error" class="alert alert-danger d-none"></div>
+<div id="order-data" class="d-none" data-order="@System.Text.Json.JsonSerializer.Serialize(Model)"></div>
+
 <div class="container mt-4">
 
     <div class="alert alert-success">
@@ -95,3 +98,8 @@ else
     </div>
 
 </div>
+
+
+@section Scripts {
+    <script type="module" src="~/js/order-save.js" asp-append-version="true"></script>
+}

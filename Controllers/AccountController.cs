@@ -32,7 +32,8 @@ namespace TableTap.Controllers
 
         public IActionResult Logout()
         {
-            HttpContext.Session.Clear();
+            // Keep this tablet's table number; remove only the admin login.
+            HttpContext.Session.Remove("AdminEmail");
 
             return RedirectToAction("Login");
         }

@@ -14,25 +14,13 @@
 
         @if (tableNumber.HasValue)
         {
-            <h5>Selected Table: @tableNumber.Value</h5>
-
-            <a asp-controller="Table"
-               asp-action="Index"
-               class="btn btn-outline-primary">
-                Change Table
-            </a>
+            <h5>Table: @tableNumber.Value</h5>
         }
         else
         {
-            <h5>No table selected</h5>
+            <h5>No table assigned</h5>
 
-            <p>Please select your table before placing an order.</p>
-
-            <a asp-controller="Table"
-               asp-action="Index"
-               class="btn btn-primary">
-                Select Table
-            </a>
+            <p>Please ask staff to set up this table.</p>
         }
 
     </div>
@@ -120,7 +108,7 @@
             </button>
 
             <p class="text-danger mt-2">
-                Please select a table first.
+                Please ask staff to set up this table.
             </p>
         }
     }

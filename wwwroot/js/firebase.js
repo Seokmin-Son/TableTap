@@ -16,6 +16,8 @@ export const db = getDatabase(app);
 export const storage = getStorage(app);
 export const menuItemsRef = ref(db, "menuItems");
 export const menuItemRef = (id) => ref(db, `menuItems/${id}`);
+export const ordersRef = ref(db, "orders");
+export const orderRef = (id) => ref(db, `orders/${id}`);
 
 export async function uploadImage(file) {
     const r = storageRef(storage, `menu_images/${crypto.randomUUID()}`);

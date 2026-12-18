@@ -134,5 +134,16 @@ namespace TableTap.Controllers
 
             return View(orders);
         }
+
+        // Admin: all order records
+        public IActionResult Manage()
+        {
+            if (string.IsNullOrEmpty(HttpContext.Session.GetString("AdminEmail")))
+            {
+                return RedirectToAction("Login", "Account");
+            }
+
+            return View();
+        }
     }
 }

@@ -59,8 +59,22 @@ namespace TableTap.Controllers
             };
         }
 
+        // Customers cannot choose a table; send them to the admin setup page.
         public IActionResult Index()
         {
+            return RedirectToAction("Setup");
+        }
+
+        // Admin: assign this tablet to a table and reset it
+        public IActionResult Setup()
+        {
+            if (string.IsNullOrEmpty(HttpContext.Session.GetString("AdminEmail")))
+            {
+                return RedirectToAction("Login", "Account");
+            }
+
+            ViewBag.TableNumber = HttpContext.Session.GetInt32("TableNumber");
+
             return View(GetTables());
         }
 
@@ -68,6 +82,11 @@ namespace TableTap.Controllers
         [ValidateAntiForgeryToken]
         public IActionResult Select(int id)
         {
+            if (string.IsNullOrEmpty(HttpContext.Session.GetString("AdminEmail")))
+            {
+                return RedirectToAction("Login", "Account");
+            }
+
             var table = GetTables()
                 .FirstOrDefault(x => x.Id == id && x.IsAvailable);
 
@@ -81,7 +100,30 @@ namespace TableTap.Controllers
             HttpContext.Session.SetInt32(
                 "TableNumber", table.TableNumber);
 
-            return RedirectToAction("Index", "Menu");
+            TempData["Message"] = $"This tablet is now Table {table.TableNumber}.";
+
+            return RedirectToAction("Setup");
+        }
+
+        // End the current visit: clear this tablet's cart and orders.
+        // Orders already saved in Firebase stay in Order Records.
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult Reset()
+        {
+            if (string.IsNullOrEmpty(HttpContext.Session.GetString("AdminEmail")))
+            {
+                return RedirectToAction("Login", "Account");
+            }
+
+            HttpContext.Session.Remove("Cart");
+            HttpContext.Session.Remove("CurrentOrder");
+            HttpContext.Session.Remove("OrderHistory");
+            HttpContext.Session.Remove("PaymentMethod");
+
+            TempData["Message"] = "Table reset. Ready for new customers.";
+
+            return RedirectToAction("Setup");
         }
     }
 }
